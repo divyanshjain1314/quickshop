@@ -61,6 +61,7 @@ const Navbar = () => {
             </Link>
 
             <Link
+              title="Cart"
               to="/cart"
               className="relative p-2 text-gray-600 hover:text-blue-600 transition-colors"
             >

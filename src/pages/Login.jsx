@@ -75,9 +75,9 @@ const Login = () => {
                   <label className="block text-xs font-bold text-gray-400 uppercase tracking-widest">
                     Password
                   </label>
-                  <button type="button" className="text-xs font-bold text-blue-600 hover:text-blue-700">
+                  <Link to="/forgot-password" className="text-xs font-bold text-blue-600 hover:text-blue-700">
                     Forgot?
-                  </button>
+                  </Link>
                 </div>
                 <div className="relative">
                   <span className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400">

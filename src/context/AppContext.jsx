@@ -82,9 +82,34 @@ export const AppProvider = ({ children }) => {
     );
   };
 
+  const removeFromCart = (id) => {
+    setCart((prev) => prev.filter((item) => item.id !== id));
+  };
+
+  const updateUserDetails = (updatedData) => {
+    setUser(updatedData);
+    localStorage.setItem("loggedInUser", JSON.stringify(updatedData));
+
+    const allUsers = JSON.parse(localStorage.getItem("users")) || [];
+    const updatedUsers = allUsers.map((u) =>
+      u.email === updatedData.email ? updatedData : u
+    );
+    localStorage.setItem("users", JSON.stringify(updatedUsers));
+  };
+
   return (
     <AppContext.Provider
-      value={{ user, cart, login, logout, addToCart, checkout, updateQty }}
+      value={{
+        user,
+        cart,
+        login,
+        logout,
+        addToCart,
+        checkout,
+        updateQty,
+        removeFromCart,
+        updateUserDetails,
+      }}
     >
       {children}
     </AppContext.Provider>
